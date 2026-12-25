@@ -24,8 +24,10 @@ CHANNELS = [
 
     # добавляй сюда нужные каналы без @
 ]
-
-KEYWORD_RE = re.compile(r"\b(ищу|ваканси\w*|python|удаленк\w*)\b", re.IGNORECASE)
+KEYWORD_RE = re.compile(
+    r"\b(?:ищу|нужен|посовет\w*|порекоменд\w*|есть)\s+репетитор\w*\s+по\s+(?:математик\w*|английск\w*)\b",
+    re.IGNORECASE,
+)
 STATE_FILE = Path("state.json")
 
 
