@@ -26,13 +26,16 @@ jobs:
           TARGET_CHAT_ID: ${{ secrets.TARGET_CHAT_ID }}
         run: python monitor_once.py
 
-      - name: Commit state.json
+      - - name: Commit state.json
         run: |
           if [ -n "$(git status --porcelain state.json)" ]; then
+            cp state.json /tmp/state.json
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git pull --rebase --autostash origin main
+            git fetch origin main
+            git checkout -B main origin/main
+            cp /tmp/state.json state.json
             git add state.json
             git commit -m "Update state"
-            git push origin HEAD:main
+            git push origin main
           fi
