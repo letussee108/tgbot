@@ -11,8 +11,17 @@ BOT_TOKEN = os.environ["BOT_TOKEN"]
 TARGET_CHAT_ID = int(os.environ["TARGET_CHAT_ID"])
 
 CHANNELS = [
-    "durov",
-    "telegram",
+    
+    "DelaemVmecte",
+    "ru_schools_armenia",
+    "mama_alanya",
+    "family_in_dubai",
+    "stambuls",
+    "Stambul_Tursia",
+    "erevanmoms",
+    "moscowmommies"
+    ""
+
     # добавляй сюда нужные каналы без @
 ]
 
